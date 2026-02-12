@@ -1,0 +1,14 @@
+<article class="post-card">
+  <h2><%= link_to post.title, post, class: "post-card-title", data: { turbo_frame: "_top" } %></h2>
+  <p class="post-card-body"><%= truncate(post.body, length: 200) %></p>
+  <footer class="post-card-meta">
+    <%= link_to "Read more", post, data: { turbo_frame: "_top" } %>
+    <button type="button" class="btn btn-secondary" data-action="click->toggle#show">Edit</button>
+  </footer>
+  <%= render Comments::FormFrameComponent.new(post: post) %>
+  <div id="post_<%= post.id %>_comment_list" class="post-card-comment-list">
+    <% post.comments.order(created_at: :desc).each do |comment| %>
+      <%= render Comments::CommentComponent.new(comment: comment) %>
+    <% end %>
+  </div>
+</article>

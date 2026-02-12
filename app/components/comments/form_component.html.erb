@@ -1,0 +1,11 @@
+<%= form_with model: [post, comment], url: post_comments_path(post), class: "post-card-comment-form" do |f| %>
+  <% if comment.errors.any? %>
+    <div class="form-errors form-errors-inline">
+    <% comment.errors.full_messages.each do |msg| %>
+      <p><%= msg %></p>
+    <% end %>
+    </div>
+  <% end %>
+  <%= f.text_area :body, rows: 2, placeholder: "Add a comment...", class: "post-card-comment-input" %>
+  <%= f.submit "Comment", class: "btn btn-primary btn-sm" %>
+<% end %>

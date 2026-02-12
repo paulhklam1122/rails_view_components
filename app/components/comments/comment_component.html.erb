@@ -1,0 +1,12 @@
+<div id="<%= dom_id(comment) %>" class="post-card-comment" data-controller="toggle">
+  <div data-toggle-target="card" class="<%= comment_display_class %>">
+    <div class="post-card-comment-body">
+      <%= simple_format(comment.body) %>
+    </div>
+    <time class="post-card-comment-time" datetime="<%= comment.created_at.iso8601 %>"><%= comment.created_at.strftime("%b %e, %Y at %l:%M %p") %></time>
+    <button type="button" class="btn btn-secondary btn-sm post-card-comment-edit-btn" data-action="click->toggle#show">Edit</button>
+  </div>
+  <div data-toggle-target="content" class="<%= form_container_class %>">
+    <%= render Comments::EditFormComponent.new(comment: comment) %>
+  </div>
+</div>

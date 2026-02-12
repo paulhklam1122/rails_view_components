@@ -1,0 +1,5 @@
+<turbo-frame id="inline_post_form">
+  <div class="<%= form_container_class %>" data-toggle-target="content">
+    <%= render Posts::FormComponent.new(post: new_post, inline: true) %>
+  </div>
+</turbo-frame>

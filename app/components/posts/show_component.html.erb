@@ -1,0 +1,18 @@
+<article class="post-show" data-controller="toggle">
+  <header class="post-show-header">
+    <h1><%= post.title %></h1>
+    <div class="post-show-actions">
+      <button type="button" class="btn btn-secondary" data-action="click->toggle#toggle">Edit</button>
+      <%= button_to "Delete", post, method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
+    </div>
+  </header>
+
+  <div class="<%= form_container_class %>" data-toggle-target="content">
+    <%= render Posts::FormComponent.new(post: post, inline: true) %>
+  </div>
+
+  <div class="post-show-body">
+    <%= simple_format(post.body) %>
+  </div>
+  <p class="post-show-back"><%= link_to "← Back to posts", posts_path %></p>
+</article>

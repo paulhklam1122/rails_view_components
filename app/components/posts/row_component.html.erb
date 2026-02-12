@@ -1,0 +1,10 @@
+<turbo-frame id="post_<%= post.id %>_row">
+  <div data-controller="toggle">
+    <div data-toggle-target="card" class="<%= card_class %>">
+      <%= render Posts::CardComponent.new(post: post) %>
+    </div>
+    <div data-toggle-target="content" class="<%= form_class %>">
+      <%= render Posts::FormComponent.new(post: post, inline: true) %>
+    </div>
+  </div>
+</turbo-frame>

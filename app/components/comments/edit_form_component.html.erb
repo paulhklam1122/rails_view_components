@@ -1,0 +1,14 @@
+<%= form_with model: [post, comment], class: "post-card-comment-form post-card-comment-edit-form" do |f| %>
+  <% if comment.errors.any? %>
+    <div class="form-errors form-errors-inline">
+      <% comment.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+  <%= f.text_area :body, rows: 2, class: "post-card-comment-input" %>
+  <div class="post-card-comment-form-actions">
+    <%= f.submit "Update", class: "btn btn-primary btn-sm" %>
+    <button type="button" class="btn btn-secondary btn-sm" data-action="click->toggle#hide">Cancel</button>
+  </div>
+<% end %>

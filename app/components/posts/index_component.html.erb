@@ -1,0 +1,9 @@
+<div class="posts-index" data-controller="toggle">
+  <header class="posts-header">
+    <h1>Posts</h1>
+    <button type="button" class="btn btn-primary" data-action="click->toggle#toggle">New post</button>
+  </header>
+
+  <%= render Posts::InlineFormFrameComponent.new(new_post: new_post, form_visible: form_visible) %>
+  <%= render Posts::ListFrameComponent.new(posts: posts) %>
+</div>

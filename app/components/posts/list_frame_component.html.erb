@@ -1,0 +1,13 @@
+<turbo-frame id="posts_list">
+  <% if posts.any? %>
+    <ul id="posts_list_items" class="posts-list">
+      <% posts.each do |post| %>
+        <li>
+          <%= render Posts::RowComponent.new(post: post) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty-state">No posts yet. Click "New post" above to create one.</p>
+  <% end %>
+</turbo-frame>

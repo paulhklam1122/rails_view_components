@@ -1,0 +1,39 @@
+<div class="post-form">
+  <% unless inline %>
+    <h1><%= heading %></h1>
+  <% else %>
+    <h2 class="post-form-inline-heading"><%= heading %></h2>
+  <% end %>
+
+  <%= form_with model: post, url: form_url, local: true, class: "post-form-fields" do |f| %>
+    <% if post.errors.any? %>
+      <div class="form-errors">
+        <h2><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
+        <ul>
+          <% post.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-field">
+      <%= f.label :title %>
+      <%= f.text_field :title, class: "form-input" %>
+    </div>
+
+    <div class="form-field">
+      <%= f.label :body %>
+      <%= f.text_area :body, rows: 10, class: "form-input" %>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit submit_label, class: "btn btn-primary" %>
+      <% if inline %>
+        <button type="button" class="btn btn-secondary" data-action="click->toggle#hide">Cancel</button>
+      <% else %>
+        <%= link_to "Cancel", post.persisted? ? post : posts_path, class: "btn btn-secondary" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
